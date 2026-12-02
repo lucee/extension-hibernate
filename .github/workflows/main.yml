@@ -108,7 +108,7 @@ jobs:
           luceeVersionQuery: ${{ matrix.lucee.query }}
           extensionDir: ${{ github.workspace }}/target
         env:
-          testLabels: hibernate
+          testLabels: orm
           testAdditional: ${{ github.workspace }}/tests
 
   deploy:
