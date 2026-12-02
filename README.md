@@ -4,15 +4,16 @@
 
 Built using [Hibernate ORM 7.4.14](https://hibernate.org/orm/) on Java 21.
 
-> **Heads up:** this is the `7.4` migration branch (Hibernate 7.4.14). The
-> shipping LTS is the `5.6` branch (Hibernate 5.6, Lucee 6.2.5.48+). See
-> [History](#history) below.
+> **Which line?** `7.4` is the Hibernate 7 line, for Lucee 7.0.4.34+ and 7.1.0.204+
+> (see [Lucee Compatibility](#lucee-compatibility)). It is **not backwards-compatible** with
+> Hibernate 5.6, read [BREAKING-CHANGES.md](BREAKING-CHANGES.md) before upgrading. The `5.6`
+> branch stays the line for Lucee 6.2 and earlier Lucee 7 patches. See [History](#history) below.
 
 Install via Lucee Admin, or pin in your environment:
 
 ```bash
-# Maven coordinates, auto-updates to latest snapshot
-LUCEE_EXTENSIONS=org.lucee:hibernate-extension:7.4.14.0-SNAPSHOT
+# Maven coordinates of the final release
+LUCEE_EXTENSIONS=org.lucee:hibernate-extension:7.4.14.6
 ```
 
 See [Lucee Compatibility](#lucee-compatibility) for minimum supported versions.
