@@ -66,6 +66,7 @@ jobs:
       MYSQL_DATABASE: lucee
       LUCEE_TEST_VERSIONS: ${{ vars.LUCEE_TEST_VERSIONS_PLUS }}
     strategy:
+      fail-fast: false
       matrix:
         lucee: ${{ fromJSON(vars.LUCEE_TEST_VERSIONS_PLUS) }}
     services:
