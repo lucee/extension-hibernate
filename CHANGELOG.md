@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.4.14.6
+
+- First final release of the Hibernate 7.4 line (Hibernate ORM 7.4.14). The code is the same as 7.4.14.4-RC; since then only the ORM test cases moved from the Lucee repository into the extension ([LDEV-6897](https://luceeserver.atlassian.net/browse/LDEV-6897)). It includes everything listed for 7.4.14.0 to 7.4.14.3 below, plus the transaction fixes [LDEV-6941](https://luceeserver.atlassian.net/browse/LDEV-6941) and [LDEV-6935](https://luceeserver.atlassian.net/browse/LDEV-6935) that shipped from 7.4.14.4-RC on. [LDEV-7026](https://luceeserver.atlassian.net/browse/LDEV-7026) (lazy proxy as the first ORM read in a `transaction{}`) does not affect this line. See [BREAKING-CHANGES.md](BREAKING-CHANGES.md) for the changes from Hibernate 5.6
+
 ## 7.4.14.3
 
 - [LDEV-6941](https://luceeserver.atlassian.net/browse/LDEV-6941) — `transaction{}` now runs ORM work and `queryExecute()` on the same connection after ORM work outside a transaction. `entitySave()`, `entityReload()` or `ormFlush()` outside a transaction left the Hibernate session holding its JDBC connection, and `begin()` started the Hibernate transaction on that connection instead of the cftransaction's, so the two ran as separate transactions (invisible inserts, lock waits). `begin()` now releases a held connection first.
