@@ -170,7 +170,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [build, test]
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/5.6'
+    # A push to 5.6 publishes the -SNAPSHOT version in pom.xml to the Central snapshot repository.
+    # Manual runs with deploy ticked keep the existing behaviour. Pull requests never publish.
+    if: >-
+      github.ref == 'refs/heads/5.6'
+      && ((github.event_name == 'workflow_dispatch' && inputs.deploy)
+        || (github.event_name == 'push' && endsWith(needs.build.outputs.version, '-SNAPSHOT')))
     steps:
       - uses: actions/checkout@v6
 
