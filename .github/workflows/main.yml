@@ -101,9 +101,12 @@ jobs:
           path: lucee
 
       # The 5.4 extension is a legacy line: these suites in lucee/Lucee test fixes and
-      # features that only exist in the 5.6 / 7.x extensions, so skip them here.
-      - name: Skip ORM tests written for newer extension versions
-        run: rm -f lucee/test/tickets/LDEV6129ORM.cfc lucee/test/tickets/LDEV6208.cfc lucee/test/tickets/LDEV3657.cfc
+      # features that only exist in the 5.6 / 7.x extensions (LDEV-6129, LDEV-6208, LDEV-3657)
+      # or in newer Lucee cores (LDEV-7060, LDEV-7063), so skip them here.
+      - name: Skip ORM tests written for newer extension or core versions
+        run: |
+          rm -f lucee/test/tickets/LDEV6129ORM.cfc lucee/test/tickets/LDEV6208.cfc lucee/test/tickets/LDEV3657.cfc \
+                lucee/test/tickets/LDEV7060.cfc lucee/test/tickets/LDEV7063.cfc
 
       - name: Run Lucee Test Suite
         uses: lucee/script-runner@main
