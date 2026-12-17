@@ -2,7 +2,7 @@
 
 [![Java CI](https://github.com/lucee/extension-hibernate/actions/workflows/main.yml/badge.svg?branch=7.4)](https://github.com/lucee/extension-hibernate/actions/workflows/main.yml)
 
-Built using [Hibernate ORM 7.4.14](https://hibernate.org/orm/) on Java 21.
+Built using [Hibernate ORM 7.4.14](https://hibernate.org/orm/) for Java 17.
 
 > **Which line?** `7.4` is the Hibernate 7 line, for Lucee 7.0.4.34+ and 7.1.0.204+
 > (see [Lucee Compatibility](#lucee-compatibility)). It is **not backwards-compatible** with
@@ -20,7 +20,7 @@ See [Lucee Compatibility](#lucee-compatibility) for minimum supported versions.
 
 ## History
 
-- **Hibernate 7.4 (branch `7.4`, this branch)** — major upgrade. Hibernate 7 completes the **`javax.persistence` → `jakarta.persistence`** namespace migration (Jakarta Persistence 3.2), requires Java 21, and reshapes large parts of the API surface. Criteria rewritten to JPA `CriteriaBuilder`, schema work moved to `SchemaManager`, EHCache dropped in favour of Caffeine/JCache, dialect aliases collapsed to version-agnostic families, HQL parser is now strict on identifier casing, and several `SessionFactory` metadata APIs were removed (the extension restores a compat shim for cborm/ColdBox/Slatwall). **Not backwards-compatible** — see [BREAKING-CHANGES.md](BREAKING-CHANGES.md). Tracked under [LDEV-6292](https://luceeserver.atlassian.net/browse/LDEV-6292).
+- **Hibernate 7.4 (branch `7.4`, this branch)** — major upgrade. Hibernate 7 completes the **`javax.persistence` → `jakarta.persistence`** namespace migration (Jakarta Persistence 3.2), requires Java 17, and reshapes large parts of the API surface. Criteria rewritten to JPA `CriteriaBuilder`, schema work moved to `SchemaManager`, EHCache dropped in favour of Caffeine/JCache, dialect aliases collapsed to version-agnostic families, HQL parser is now strict on identifier casing, and several `SessionFactory` metadata APIs were removed (the extension restores a compat shim for cborm/ColdBox/Slatwall). **Not backwards-compatible** — see [BREAKING-CHANGES.md](BREAKING-CHANGES.md). Tracked under [LDEV-6292](https://luceeserver.atlassian.net/browse/LDEV-6292).
 - **Hibernate 5.6 (branch `5.6`, current LTS)** — Lucee resumed active development, merging the Ortus work and upgrading 5.4 → 5.6 with native logging, transaction integration, and expanded test coverage. Bug fixes and minor features land here.
 - **Ortus fork** — Ortus Solutions forked the extension, completed the Hibernate 5.4 upgrade, and maintained it.
 - **Lucee 5.4 (beta)** — Lucee began upgrading to Hibernate 5.4 but it only reached beta.

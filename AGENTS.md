@@ -14,7 +14,7 @@ Always pipe output to a file under `/test-output`.
 
 - Build: `mvn package`
 - Build + test: `test.bat` (runs `mvn package` then script-runner)
-- Build requires Java 21+
+- Build requires Java 17+ (CI builds on JDK 21)
 
 ## Accesing JIRA
 

@@ -4,9 +4,9 @@ Behaviour changes that may affect existing Lucee applications.
 
 ## Hibernate 5.6 → 7.4.14 (extension 7.4)
 
-### Java 21 required
+### Java 17 required
 
-The extension targets Java 21. Java 11 and 17 are no longer supported.
+The extension targets Java 17 (the Hibernate ORM 7 baseline). Java 11 is no longer supported.
 
 ### Lucee 7.0.4.34+ required
 
